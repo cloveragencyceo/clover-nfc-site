@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clover — NFC-карты для отзывов</title>
+<meta name="description" content="Продающая страница NFC-карт Clover — собираем поблочно.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap">
+<style>
+  :root{
+    --bg:#070809; --bg-2:#0E1012; --panel:rgba(255,255,255,0.035);
+    --fg:#F4F6F5; --muted:#A7B0AC; --muted-2:#6F7A76;
+    --brd:rgba(255,255,255,0.12); --brd-soft:rgba(255,255,255,0.07);
+    --accent:#35D07F; --accent-2:#5BE8A0; --accent-ink:#04120B;
+    --tg:#2AABEE;
+    --maxw:1140px; --radius:18px;
+    --display:"Unbounded", "Manrope", sans-serif;
+    --body:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color-scheme:dark;
+  }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; scroll-padding-top:80px; }
+  body{ margin:0; min-height:100vh; background:
+      radial-gradient(60vw 44vh at 82% -6%, rgba(53,208,127,.12), transparent 60%),
+      radial-gradient(48vw 40vh at 0% 16%, rgba(53,208,127,.06), transparent 60%),
+      var(--bg);
+    color:var(--fg); font-family:var(--body); -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  a{ color:inherit; text-decoration:none; }
+  img{ max-width:100%; display:block; }
+  .wrap{ max-width:var(--maxw); margin-inline:auto; padding-inline:clamp(20px,5vw,40px); }
+  h1,h2,h3{ font-family:var(--display); font-weight:700; margin:0; letter-spacing:-.01em; }
+
+  /* ===== Логотип Clover ===== */
+  .logo{ display:inline-flex; align-items:center; gap:11px; }
+  .logo-mark{ width:30px; height:30px; color:var(--accent); flex:none; }
+  .logo-mark svg{ width:100%; height:100%; display:block; }
+  .wordmark{ font-family:var(--display); font-weight:700; font-size:21px; letter-spacing:-.02em; }
+  .logo-img{ height:clamp(30px,4.2vw,38px); width:auto; display:block; }
+  .brand-div{ color:var(--muted-2); font-size:22px; font-weight:300; margin:0 1px; }
+  .gis{ display:inline-flex; align-items:center; gap:7px; font-family:var(--display); font-weight:700; font-size:clamp(16px,2.2vw,20px); letter-spacing:-.01em; }
+  .gis-mark{ width:clamp(22px,3vw,27px); height:clamp(22px,3vw,27px); flex:none; }
+  .lockup-img{ height:clamp(20px,3vw,30px); width:auto; display:block; }
+
+  /* ===== Header ===== */
+  header{ position:sticky; top:0; z-index:60; backdrop-filter:blur(12px);
+    background:rgba(7,8,9,.78); border-bottom:1px solid var(--brd-soft); }
+  .bar{ display:flex; align-items:center; gap:18px; height:66px; }
+  .bar .spacer{ flex:1; }
+  nav.main{ display:flex; gap:24px; font-size:14px; color:var(--muted); }
+  nav.main a:hover{ color:var(--fg); }
+  .btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; cursor:pointer; border:none;
+    font-family:var(--body); font-weight:700; font-size:14px; border-radius:999px; padding:11px 22px; transition:.18s; white-space:nowrap; }
+  .btn.solid{ color:var(--accent-ink); background:linear-gradient(180deg,var(--accent-2),var(--accent));
+    box-shadow:0 14px 34px -14px rgba(53,208,127,.7); }
+  .btn.solid:hover{ transform:translateY(-1px); }
+  .btn.ghost{ color:var(--fg); background:transparent; border:1px solid var(--brd); }
+  .btn.ghost:hover{ border-color:var(--accent); color:var(--accent); }
+  @media (max-width:860px){ nav.main{ display:none; } }
+
+  /* ===== Контейнер блоков ===== */
+  #blocks{ min-height:60vh; }
+  section.block{ padding-block:clamp(48px,7vw,92px); }
+
+  /* стартовая заглушка — удалится, как добавим первый блок */
+  .placeholder{ min-height:68vh; display:grid; place-items:center; text-align:center; }
+  .placeholder .mark{ width:72px; height:72px; color:var(--accent); margin:0 auto 22px; opacity:.9;
+    filter:drop-shadow(0 10px 30px rgba(53,208,127,.35)); }
+  .placeholder h2{ font-size:clamp(26px,5vw,40px); }
+  .placeholder p{ color:var(--muted); margin-top:12px; font-size:15px; }
+  .dotline{ display:inline-flex; gap:6px; margin-top:22px; }
+  .dotline i{ width:7px; height:7px; border-radius:50%; background:var(--accent); opacity:.4; animation:blink 1.4s infinite; }
+  .dotline i:nth-child(2){ animation-delay:.2s; } .dotline i:nth-child(3){ animation-delay:.4s; }
+  @keyframes blink{ 0%,100%{opacity:.25;transform:scale(.9)} 50%{opacity:1;transform:scale(1)} }
+
+  /* ===== Hero ===== */
+  .hero{ padding-top:clamp(50px,8vw,96px); padding-bottom:clamp(30px,5vw,50px); }
+  .hero .eyebrow{ display:inline-flex; align-items:center; gap:8px; font-size:12.5px; font-weight:600; letter-spacing:.12em;
+    text-transform:uppercase; color:var(--accent); border:1px solid var(--brd); border-radius:999px; padding:8px 14px; margin-bottom:22px; }
+  .hero-title{ font-size:clamp(32px,6vw,74px); line-height:1.04; max-width:18ch; letter-spacing:-.02em; }
+  .hero-title .hl{ color:var(--accent); }
+  .hero-sub{ margin:clamp(20px,3vw,28px) 0 0; max-width:60ch; color:var(--muted); font-size:clamp(16px,2vw,20px); line-height:1.6; }
+  .hero-sub b{ color:var(--fg); font-weight:600; }
+
+  /* ===== Заголовок секции ===== */
+  .block-title{ font-size:clamp(27px,4.6vw,52px); line-height:1.1; max-width:22ch; letter-spacing:-.02em; }
+  .block-title .hl{ color:var(--accent); }
+  .block-title.center{ text-align:center; margin-inline:auto; max-width:17ch; }
+  .offer-intro .block-title{ font-size:clamp(26px,4.2vw,46px); }
+  .card-shot{ display:block; width:min(600px,100%); margin:clamp(28px,4vw,44px) auto 0; border-radius:20px;
+    border:1px solid var(--brd-soft); box-shadow:0 44px 96px -44px rgba(0,0,0,.85); }
+
+  /* ===== Плашки офферов ===== */
+  .offer-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; align-items:stretch; }
+  @media (max-width:900px){ .offer-grid{ grid-template-columns:1fr; max-width:440px; margin-inline:auto; } }
+  .offer-card{ position:relative; border:1px solid var(--brd-soft); border-radius:20px; padding:clamp(24px,3vw,32px);
+    background:linear-gradient(160deg, rgba(255,255,255,.045), rgba(255,255,255,.012)); display:flex; flex-direction:column; gap:15px; transition:.2s; }
+  .offer-card:hover{ transform:translateY(-4px); border-color:var(--brd); }
+  .offer-card.popular{ border-color:var(--accent);
+    background:linear-gradient(160deg, rgba(53,208,127,.11), rgba(255,255,255,.02));
+    box-shadow:0 34px 76px -32px rgba(53,208,127,.34); }
+  .oc-badge{ position:absolute; top:-13px; left:50%; transform:translateX(-50%); white-space:nowrap;
+    background:linear-gradient(180deg,var(--accent-2),var(--accent)); color:var(--accent-ink);
+    font-size:12px; font-weight:800; padding:6px 16px; border-radius:999px; letter-spacing:.04em; }
+  .oc-tag{ font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .oc-name{ font-size:24px; line-height:1.1; }
+  .oc-price{ font-family:var(--display); font-size:clamp(30px,3.6vw,42px); font-weight:800; line-height:1; }
+  .oc-price span{ font-family:var(--body); font-size:15px; font-weight:600; color:var(--muted-2); }
+  .oc-list{ list-style:none; margin:4px 0 auto; padding:0; display:flex; flex-direction:column; gap:11px; }
+  .oc-list li{ position:relative; padding-left:26px; color:var(--muted); font-size:14.5px; line-height:1.45; }
+  .oc-list li::before{ content:"✓"; position:absolute; left:0; top:0; color:var(--accent); font-weight:800; }
+  .oc-desc{ margin:2px 0 auto; color:var(--muted); font-size:15px; line-height:1.6; }
+  .oc-btn{ width:100%; margin-top:6px; }
+
+  /* ===== Помощь менеджера (Telegram) ===== */
+  .help-cta{ text-align:center; margin-top:clamp(32px,4.5vw,52px); }
+  .help-text{ max-width:54ch; margin:0 auto; color:var(--muted); font-size:clamp(15px,1.9vw,18px); line-height:1.65; }
+  .tg-word{ color:var(--tg); font-weight:700; white-space:nowrap; display:inline-flex; align-items:center; gap:5px; }
+  .tg-ico{ width:1em; height:1em; vertical-align:-.14em; flex:none; }
+  .btn.tg{ color:#fff; background:linear-gradient(180deg,#2FB3F0,#229ED9); box-shadow:0 16px 36px -14px rgba(42,171,238,.7);
+    margin-top:22px; padding:14px 28px; font-size:15px; }
+  .btn.tg:hover{ transform:translateY(-1px); }
+
+  /* ===== Плашка под видео ===== */
+  .video-card{ position:relative; aspect-ratio:16/9; border-radius:22px; overflow:hidden; cursor:pointer;
+    border:1px solid var(--brd-soft);
+    background:
+      radial-gradient(60% 72% at 50% 42%, rgba(53,208,127,.14), transparent 70%),
+      repeating-linear-gradient(135deg, rgba(255,255,255,.012) 0 16px, rgba(255,255,255,.028) 16px 32px),
+      linear-gradient(160deg,#12161b,#0a0c0e); display:grid; place-items:center; transition:.2s; }
+  .video-card:hover{ border-color:var(--accent); }
+  .video-card .play{ width:clamp(64px,9vw,88px); height:clamp(64px,9vw,88px); border-radius:50%; border:none; cursor:pointer;
+    background:linear-gradient(180deg,var(--accent-2),var(--accent)); color:var(--accent-ink);
+    display:grid; place-items:center; box-shadow:0 22px 54px -16px rgba(53,208,127,.75); transition:.18s; }
+  .video-card .play:hover{ transform:scale(1.07); }
+  .video-card .play svg{ width:34%; height:34%; margin-left:8%; }
+  .video-card .vcap{ position:absolute; bottom:16px; left:18px; font-size:12px; color:var(--muted);
+    letter-spacing:.14em; text-transform:uppercase; }
+  /* портретный видео-плеер */
+  .video-portrait{ position:relative; width:min(360px,84vw); margin-inline:auto; aspect-ratio:9/16;
+    border-radius:24px; overflow:hidden; border:1px solid var(--brd-soft); background:#000;
+    box-shadow:0 36px 90px -34px rgba(0,0,0,.85), 0 0 0 6px rgba(53,208,127,.05); }
+  .video-portrait video{ width:100%; height:100%; object-fit:cover; display:block; }
+  .playov{ position:absolute; inset:0; margin:auto; width:76px; height:76px; border-radius:50%; border:none; cursor:pointer;
+    background:linear-gradient(180deg,var(--accent-2),var(--accent)); color:var(--accent-ink);
+    display:grid; place-items:center; box-shadow:0 22px 54px -16px rgba(53,208,127,.75); transition:.18s; }
+  .playov:hover{ transform:scale(1.07); }
+  .playov svg{ width:32px; height:32px; margin-left:4px; }
+  .playov.hidden{ display:none; }
+
+  /* ===== Текстовая колонка ===== */
+  .prose{ max-width:64ch; margin-top:clamp(24px,4vw,40px); }
+  .prose p{ color:var(--muted); font-size:clamp(16px,1.9vw,18.5px); line-height:1.75; margin:0 0 18px; }
+  .prose p b{ color:var(--fg); font-weight:600; }
+  .prose .lead-q{ color:var(--fg); font-weight:700; font-size:clamp(18px,2.4vw,24px); margin-top:26px; }
+  .friction{ font-family:var(--display); font-weight:800; color:var(--accent); font-size:clamp(44px,9vw,96px);
+    letter-spacing:.01em; margin:4px 0 20px; line-height:.95; text-shadow:0 10px 50px rgba(53,208,127,.35); }
+  .prose .turn{ color:var(--fg); font-weight:700; font-size:clamp(18px,2.4vw,24px); margin-top:32px; }
+  .solution{ border:1px solid var(--brd-soft); border-left:3px solid var(--accent); border-radius:16px;
+    padding:clamp(20px,3vw,30px); margin:22px 0; background:linear-gradient(160deg, rgba(53,208,127,.07), rgba(255,255,255,.012)); }
+  .solution p{ margin-bottom:12px; } .solution p:last-child{ margin-bottom:0; }
+  .clover-line{ color:var(--fg)!important; font-weight:700; font-size:clamp(19px,2.6vw,26px); margin-top:28px!important; }
+
+  /* ===== Отзывы (лента) ===== */
+  .rev-marquee{ overflow:hidden; margin-top:clamp(28px,4vw,44px);
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent); }
+  .rev-track{ display:flex; width:max-content; gap:16px; animation:revScroll 48s linear infinite; }
+  .rev-track:hover{ animation-play-state:paused; }
+  @keyframes revScroll{ from{transform:translateX(0)} to{transform:translateX(-50%)} }
+  .rc{ flex:0 0 auto; width:min(330px,80vw); border:1px solid var(--brd-soft); border-radius:18px; padding:22px;
+    background:linear-gradient(160deg, rgba(255,255,255,.045), rgba(255,255,255,.012)); display:flex; flex-direction:column; gap:12px; }
+  .rc-top{ display:flex; align-items:center; gap:12px; }
+  .rc-ava{ width:42px; height:42px; border-radius:50%; display:grid; place-items:center; font-weight:800; color:var(--accent-ink);
+    background:linear-gradient(180deg,var(--accent-2),var(--accent)); flex:none; }
+  .rc-top b{ display:block; font-size:15px; } .rc-top span{ font-size:12.5px; color:var(--muted-2); }
+  .rc-top .rc-2gis{ margin-left:auto; font-size:11px; font-weight:700; color:var(--accent); border:1px solid var(--brd); border-radius:999px; padding:5px 10px; }
+  .rc-stars{ color:#FFC53D; letter-spacing:2px; font-size:15px; }
+  .rc p{ margin:0; color:var(--muted); font-size:14.5px; line-height:1.55; }
+  @media (prefers-reduced-motion:reduce){ .rev-track{ animation:none; } }
+
+  /* ===== Логотипы компаний (карусель) ===== */
+  .logo-marquee{ overflow:hidden; margin-top:clamp(26px,3.5vw,42px);
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent); }
+  .logo-track{ display:flex; align-items:center; gap:clamp(40px,6vw,74px); width:max-content; animation:logoScroll 32s linear infinite; }
+  .logo-track:hover{ animation-play-state:paused; }
+  @keyframes logoScroll{ from{transform:translateX(0)} to{transform:translateX(-50%)} }
+  .logo-track .cl{ height:clamp(32px,4.4vw,46px); width:auto; opacity:.7; transition:.2s; flex:none; }
+  .logo-track .cl:hover{ opacity:1; }
+  .logo-track .cl-text{ font-family:var(--display); font-weight:700; color:var(--muted); opacity:.7;
+    font-size:clamp(17px,2.4vw,25px); white-space:nowrap; letter-spacing:.005em; transition:.2s; flex:none; }
+  .logo-track .cl-text:hover{ opacity:1; }
+  @media (prefers-reduced-motion:reduce){ .logo-track{ animation:none; } }
+
+  footer{ border-top:1px solid var(--brd-soft); padding-block:30px; color:var(--muted-2); font-size:13px; }
+</style>
+</head>
+<body>
+
+<!-- ===== Логотип-символ Clover (клевер) ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="clover" viewBox="0 0 100 100">
+    <path fill="currentColor" d="M50 50c-6-9-4-20 4-25s19-3 24 5c3 5 3 11 0 16 6-2 12-1 16 4 6 7 4 18-4 23s-19 3-24-5c-3-5-3-11 0-16-6 2-12 1-16-4z" opacity="0"/>
+    <g fill="currentColor">
+      <circle cx="50" cy="31" r="15"/>
+      <circle cx="69" cy="50" r="15"/>
+      <circle cx="50" cy="69" r="15"/>
+      <circle cx="31" cy="50" r="15"/>
+      <rect x="47" y="47" width="6" height="40" rx="3" transform="rotate(-35 50 50)"/>
+    </g>
+  </symbol>
+</svg>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="wrap bar">
+    <a href="#top" class="logo" aria-label="Clover Agency · 2GIS">
+      <img src="header-lockup.png" class="lockup-img" alt="Clover Agency | 2GIS">
+    </a>
+    <span class="spacer"></span>
+    <nav class="main">
+      <a href="#how">Как работает</a>
+      <a href="#price">Цены</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn solid" href="https://t.me/CloverMngr" target="_blank" rel="noopener">Заказать</a>
+  </div>
+</header>
+
+<span id="top"></span>
+
+<!-- ===== БЛОКИ (добавляем по очереди) ===== -->
+<main id="blocks">
+
+  <!-- ===== HERO ===== -->
+  <section class="block hero" id="hero">
+    <div class="wrap">
+      <h1 class="hero-title">Увеличьте количество получений отзывов от своих клиентов <span class="hl">на 80%</span></h1>
+      <p class="hero-sub">Получите <b>10 новых отзывов в 2ГИС за первые 10 дней</b> — без привлечения новых клиентов и изменений в продукте. Даже если сейчас ваши довольные клиенты практически не оставляют отзывы.</p>
+    </div>
+  </section>
+
+  <!-- ===== ВИДЕО ===== -->
+  <section class="block" id="video" style="padding-block:clamp(16px,3vw,30px)">
+    <div class="wrap">
+      <div class="video-portrait">
+        <video id="clovervid" playsinline preload="metadata" poster="clover-video-poster.jpg" controls>
+          <source src="clover-video.mp4" type="video/mp4">
+        </video>
+        <button class="playov" id="playov" aria-label="Смотреть видео"><svg viewBox="0 0 100 100" fill="currentColor"><path d="M30 20v60l50-30z"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ПОЧЕМУ НЕ ОСТАВЛЯЮТ ОТЗЫВЫ ===== -->
+  <section class="block problem" id="problem" style="padding-top:clamp(28px,4vw,46px)">
+    <div class="wrap">
+      <h2 class="block-title">Почему даже довольные клиенты не оставляют вашему бизнесу отзывы?</h2>
+
+      <div class="prose">
+        <p>Большинство предпринимателей не понимают, почему их клиенты, которые остались довольны продуктом или услугой, так и не оставляют отзывы. <b>Даже когда их об этом просят.</b></p>
+        <p>На первый взгляд это действительно может сбивать с толку. Может, продукт оказался не таким хорошим? Или человеку не понравилось обслуживание? И в итоге владелец бизнеса постоянно пытается понять, в чём причина.</p>
+        <p>Но часто дело вовсе не в самом бизнесе. И причина намного проще, чем может показаться.</p>
+        <p>Представьте: вы спрашиваете клиента, всё ли ему понравилось. Он говорит, что доволен. Вы просите его оставить отзыв, он соглашается, но в итоге так ничего и не пишет.</p>
+        <p class="lead-q">И знаете почему?</p>
+        <div class="friction">ТРЕНИЕ.</div>
+        <p>Да-да, именно оно.</p>
+        <p>Чтобы оставить отзыв, человеку нужно выполнить целую цепочку действий: зайти в 2ГИС, ввести название вашей компании, найти её, открыть раздел с отзывами и только после этого написать свой.</p>
+        <p>И клиент заранее понимает, что на всё это потребуется время. Поэтому в голове появляется мысль: «Оставлю, когда сяду в машину» или «Напишу, когда приеду домой». Но в итоге он просто-напросто забывает.</p>
+        <p>А вы остаётесь без потенциально хорошего отзыва, который мог бы помочь новому клиенту выбрать именно ваш бизнес среди других компаний в 2ГИС.</p>
+        <p class="turn">А теперь давайте представим совсем другой путь.</p>
+        <div class="solution">
+          <p>Клиенту больше не нужно выполнять всю эту цепочку действий, искать вашу компанию и переходить из одного раздела в другой.</p>
+          <p>Теперь ему достаточно просто <b>приложить телефон к NFC-карточке</b>, чтобы сразу попасть на страницу вашей компании в 2ГИС и оставить отзыв.</p>
+          <p>И благодаря тому, что вы убрали лишние действия, клиенту становится гораздо проще написать отзыв прямо на месте, не откладывая на потом.</p>
+        </div>
+        <p class="clover-line">Именно для этого мы и создали наши NFC-карточки Clover. 🍀</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== КЕЙСЫ / КЛИЕНТЫ ===== -->
+  <section class="block cases" id="cases">
+    <div class="wrap">
+      <h2 class="block-title">Бизнесы, которые уже активно получают отзывы с помощью наших <span class="hl">NFC-карт</span></h2>
+    </div>
+    <div class="logo-marquee">
+      <div class="logo-track">
+        <img class="cl" src="romanc.png" alt="ROMANC Detailing">
+        <img class="cl" src="dalne.png" alt="Дальневосточка">
+        <img class="cl" src="nail.png" alt="Nail & Beauty Bar">
+        <img class="cl" src="cutman.png" alt="Cutman Barbershop">
+        <span class="cl-text">Мисье Стрижкин</span>
+        <img class="cl" src="romanc.png" alt="" aria-hidden="true">
+        <img class="cl" src="dalne.png" alt="" aria-hidden="true">
+        <img class="cl" src="nail.png" alt="" aria-hidden="true">
+        <img class="cl" src="cutman.png" alt="" aria-hidden="true">
+        <span class="cl-text" aria-hidden="true">Мисье Стрижкин</span>
+      </div>
+    </div>
+    <div class="rev-marquee">
+      <div class="rev-track" id="revTrack">
+        <div class="rc"><div class="rc-top"><span class="rc-ava">М</span><div><b>Марина К.</b><span>Салон красоты</span></div><span class="rc-2gis">2ГИС</span></div><div class="rc-stars">★★★★★</div><p>За первый месяц — 14 новых отзывов. Клиенты оставляют прямо на ресепшене, пока ждут.</p></div>
+        <div class="rc"><div class="rc-top"><span class="rc-ava">А</span><div><b>Алексей Д.</b><span>Автосервис</span></div><span class="rc-2gis">2ГИС</span></div><div class="rc-stars">★★★★★</div><p>Раньше просили — забывали. С картой Clover отзыв занимает 10 секунд. Рейтинг вырос до 4.9.</p></div>
+        <div class="rc"><div class="rc-top"><span class="rc-ava">О</span><div><b>Ольга С.</b><span>Кофейня</span></div><span class="rc-2gis">2ГИС</span></div><div class="rc-stars">★★★★★</div><p>Поставили карту у кассы — поток отзывов вырос в разы. Очень довольны результатом.</p></div>
+        <div class="rc"><div class="rc-top"><span class="rc-ava">Д</span><div><b>Дмитрий В.</b><span>Барбершоп</span></div><span class="rc-2gis">2ГИС</span></div><div class="rc-stars">★★★★★</div><p>+23 отзыва за 3 недели. Новые клиенты реально приходят из 2ГИС.</p></div>
+        <div class="rc"><div class="rc-top"><span class="rc-ava">И</span><div><b>Ирина П.</b><span>Стоматология</span></div><span class="rc-2gis">2ГИС</span></div><div class="rc-stars">★★★★★</div><p>Клиенты оставляют отзыв не отходя от стойки. Удобно и им, и нам.</p></div>
+        <div class="rc"><div class="rc-top"><span class="rc-ava">С</span><div><b>Сергей М.</b><span>Ресторан</span></div><span class="rc-2gis">2ГИС</span></div><div class="rc-stars">★★★★★</div><p>Поднялись в топ выдачи 2ГИС по городу. Лучшая инвестиция в репутацию.</p></div>
+        <div class="rc" aria-hidden="true"><div class="rc-top"><span class="rc-ava">М</span><div><b>Марина К.</b><span>Салон красоты</span></div><span class="rc-2gis">2ГИС</span></div><div class="rc-stars">★★★★★</div><p>За первый месяц — 14 новых отзывов. Клиенты оставляют прямо на ресепшене, пока ждут.</p></div>
+        <div class="rc" aria-hidden="true"><div class="rc-top"><span class="rc-ava">А</span><div><b>Алексей Д.</b><span>Автосервис</span></div><span class="rc-2gis">2ГИС</span></div><div class="rc-stars">★★★★★</div><p>Раньше просили — забывали. С картой Clover отзыв занимает 10 секунд. Рейтинг вырос до 4.9.</p></div>
+        <div class="rc" aria-hidden="true"><div class="rc-top"><span class="rc-ava">О</span><div><b>Ольга С.</b><span>Кофейня</span></div><span class="rc-2gis">2ГИС</span></div><div class="rc-stars">★★★★★</div><p>Поставили карту у кассы — поток отзывов вырос в разы. Очень довольны результатом.</p></div>
+        <div class="rc" aria-hidden="true"><div class="rc-top"><span class="rc-ava">Д</span><div><b>Дмитрий В.</b><span>Барбершоп</span></div><span class="rc-2gis">2ГИС</span></div><div class="rc-stars">★★★★★</div><p>+23 отзыва за 3 недели. Новые клиенты реально приходят из 2ГИС.</p></div>
+        <div class="rc" aria-hidden="true"><div class="rc-top"><span class="rc-ava">И</span><div><b>Ирина П.</b><span>Стоматология</span></div><span class="rc-2gis">2ГИС</span></div><div class="rc-stars">★★★★★</div><p>Клиенты оставляют отзыв не отходя от стойки. Удобно и им, и нам.</p></div>
+        <div class="rc" aria-hidden="true"><div class="rc-top"><span class="rc-ava">С</span><div><b>Сергей М.</b><span>Ресторан</span></div><span class="rc-2gis">2ГИС</span></div><div class="rc-stars">★★★★★</div><p>Поднялись в топ выдачи 2ГИС по городу. Лучшая инвестиция в репутацию.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ПОДВОДКА К ОФФЕРУ ===== -->
+  <section class="block offer-intro" id="offer-intro">
+    <div class="wrap">
+      <h2 class="block-title center">Если вы тоже хотите получать больше отзывов о своём бизнесе и быть <span class="hl">на три головы выше конкурентов</span> за счёт доверия новых клиентов, — тогда у нас есть для вас спецпредложение…</h2>
+
+      <div class="offer-grid" style="margin-top:clamp(36px,5vw,56px)">
+        <div class="offer-card">
+          <div class="oc-tag">Оффер 1</div>
+          <h3 class="oc-name">1 NFC-карточка Clover <span style="color:var(--muted-2)">| 2ГИС</span></h3>
+          <div class="oc-price">1 000 ₽ <span>/ за карту</span></div>
+          <p class="oc-desc">1 NFC-карточка идеально подойдёт вам, если у вас небольшой салон красоты, кафе или автосервис.</p>
+          <a class="btn solid oc-btn" href="https://t.me/CloverMngr" target="_blank" rel="noopener">Заказать</a>
+        </div>
+
+        <div class="offer-card popular">
+          <span class="oc-badge">🔥 Хит</span>
+          <div class="oc-tag">Оффер 2</div>
+          <h3 class="oc-name">от 10 NFC-карточек Clover <span style="color:var(--muted-2)">| 2ГИС</span></h3>
+          <div class="oc-price">750 ₽ <span>/ за карту</span></div>
+          <p class="oc-desc">Это предложение подойдёт бизнесам, у которых уже есть несколько филиалов в городе и которые хотят получать больше отзывов сразу со всех своих точек.</p>
+          <a class="btn solid oc-btn" href="https://t.me/CloverMngr" target="_blank" rel="noopener">Заказать</a>
+        </div>
+
+        <div class="offer-card">
+          <div class="oc-tag">Оффер 3</div>
+          <h3 class="oc-name">от 30 NFC-карточек Clover <span style="color:var(--muted-2)">| 2ГИС</span></h3>
+          <div class="oc-price">650 ₽ <span>/ за карту</span></div>
+          <p class="oc-desc">У вас большое заведение с множеством посадочных мест и официантами или целая сеть салонов красоты? Тогда это предложение для вас!</p>
+          <a class="btn solid oc-btn" href="https://t.me/CloverMngr" target="_blank" rel="noopener">Заказать</a>
+        </div>
+      </div>
+
+      <div class="help-cta">
+        <p class="help-text">Не знаете, сколько NFC-карточек лучше подойдёт именно вашему бизнесу, чтобы получать больше отзывов? Напишите нам в <span class="tg-word"><svg class="tg-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>Telegram</span> — поможем подобрать нужное количество!</p>
+        <a class="btn tg" href="https://t.me/CloverMngr" target="_blank" rel="noopener"><svg class="tg-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg> Задать вопрос менеджеру</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== КАК ВЫГЛЯДЯТ КАРТОЧКИ ===== -->
+  <section class="block look" id="look">
+    <div class="wrap">
+      <h2 class="block-title center">Как выглядят ваши <span class="hl">NFC-карточки</span>?</h2>
+      <img class="card-shot" src="nfc-card.jpg" alt="NFC-карточка Clover для отзывов в 2ГИС">
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">© Clover Agency · NFC-карты для отзывов</div>
+</footer>
+
+<script>
+  (function(){
+    var v=document.getElementById('clovervid'), ov=document.getElementById('playov');
+    if(!v||!ov) return;
+    ov.addEventListener('click', function(){ v.play(); });
+    v.addEventListener('play', function(){ ov.classList.add('hidden'); });
+    v.addEventListener('pause', function(){ if(v.currentTime>0 && !v.ended) return; ov.classList.remove('hidden'); });
+    v.addEventListener('ended', function(){ ov.classList.remove('hidden'); });
+  })();
+</script>
+
+</body>
+</html>
